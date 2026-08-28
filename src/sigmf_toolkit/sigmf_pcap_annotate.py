@@ -3,9 +3,9 @@ import datetime
 
 # This import is needed for PcapReader to parse packets correctly
 import scapy.all  # noqa: F401
-from scapy.utils import PcapReader, hexdump
-from scapy.packet import Raw
 import sigmf
+from scapy.packet import Raw
+from scapy.utils import PcapReader, hexdump
 from sigmf.sigmffile import SigMFFile
 
 
