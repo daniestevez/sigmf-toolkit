@@ -2,8 +2,8 @@ import argparse
 import datetime
 import pathlib
 
-from gnuradio.blocks import parse_file_metadata
 import pmt
+from gnuradio.blocks import parse_file_metadata
 from sigmf.sigmffile import SigMFFile
 
 
@@ -32,6 +32,10 @@ def main(args=None):
 
     if info["type"] == "float" and info["cplx"]:
         datatype = "cf32_le"
+    elif info["type"] == "short" and info["size"] == 4:
+        # This is a vector of 2 shorts, so interpret as "ci16_le" even
+        # though info["cplx"] would usually be False
+        datatype = "ci16_le"
     else:
         raise ValueError("unsupported datatype")
 
